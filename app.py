@@ -88,7 +88,7 @@ with st.sidebar:
 **Powered by**
 - 🔗 LangChain RAG pipeline
 - 🗄️ ChromaDB vector store
-- 🤖 Google Gemini 1.5 Flash
+- 🤖 Google Gemini 2.5 Flash
 
 **Knowledge base**
 - 500+ insurance Q&A pairs
@@ -100,6 +100,9 @@ with st.sidebar:
     if st.button("🗑️ Clear Conversation", use_container_width=True):
         st.session_state.messages = []
         st.session_state.chat_history = []
+        st.session_state.pop("rag_chain", None)
+        st.session_state.pop("loaded_key", None)
+        _init_rag.clear()
         st.rerun()
 
 # ── Session state init ────────────────────────────────────────────────────────

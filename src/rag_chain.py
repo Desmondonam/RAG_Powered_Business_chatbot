@@ -29,7 +29,7 @@ Context:
 
 def create_rag_chain(vectorstore, api_key: str):
     llm = ChatGoogleGenerativeAI(
-        model="gemini-1.5-flash",
+        model="gemini-2.5-flash",
         temperature=0.2,
         google_api_key=api_key,
     )
