@@ -1,4 +1,7 @@
 import os
+# Must be set before any protobuf-dependent package (chromadb, google-genai) is imported
+os.environ.setdefault("PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION", "python")
+
 from dotenv import load_dotenv
 import streamlit as st
 
